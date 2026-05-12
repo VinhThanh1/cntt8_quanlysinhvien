@@ -184,9 +184,7 @@ WHERE course_id IS NOT NULL;
 
 
 /*
-========================================
 5d. Lấy thông tin đăng ký môn học
-========================================
 
 Phân tích:
 - Bảng sử dụng:
@@ -238,16 +236,12 @@ ORDER BY s.birth_year DESC;
 
 
 /*
-========================================
 6. TRUY VẤN NÂNG CAO
-========================================
 */
 
 
 /*
-========================================
 6a. Tổng số lần đăng ký từng môn học
-========================================
 
 Phân tích:
 - Bảng sử dụng:
@@ -271,9 +265,7 @@ GROUP BY subject_id;
 
 
 /*
-========================================
 6b. Thống kê số môn học từng khóa học
-========================================
 
 Phân tích:
 - Bảng sử dụng:
@@ -298,14 +290,11 @@ Phân tích:
 */
 
 SELECT c.course_name,COUNT(s.subject_id) AS total_subject
-FROM Course c
-LEFT JOIN Subjects s ON c.course_id = s.course_id
+FROM Course c LEFT JOIN Subjects s ON c.course_id = s.course_id
 GROUP BY c.course_id, c.course_name;
 
 /*
-========================================
 6c. Tính điểm trung bình sinh viên
-========================================
 
 Phân tích:
 - Bảng sử dụng:
@@ -327,6 +316,5 @@ Phân tích:
 */
 
 SELECT s.student_id, s.student_name, AVG(r.score) AS avg_score
-FROM Student s
-JOIN Registration r ON s.student_id = r.student_id
+FROM Student s JOIN Registration r ON s.student_id = r.student_id
 GROUP BY s.student_id, s.student_name;
